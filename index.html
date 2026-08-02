@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veterinaria Luna | Atención veterinaria integral en La Plata</title>
+<meta name="description" content="Veterinaria Luna: consultas, vacunación, cirugía, peluquería y pet shop en La Plata. Cuidamos a los que más querés con profesionalismo y amor.">
+
+<!-- Tailwind CSS (CDN, JIT) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          luna:  { DEFAULT: '#1C1C1F', dark: '#0D0D0F', light: '#3F3F44' },
+          mint:  { DEFAULT: '#5FBF9F', light: '#DCF3EB' },
+          sky:   { DEFAULT: '#BFE3F0', light: '#EEF8FB' },
+          gold:  { DEFAULT: '#F2B134', dark: '#D89A1C' },
+          canvas:'#F7F8FA',
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'serif'],
+          body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<!-- Tipografías -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Iconos -->
+<script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.js" defer></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #F7F8FA; }
+  h1, h2, h3, .font-display { font-family: 'Fraunces', serif; }
+
+  /* Foco de teclado visible en toda la página */
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid #F2B134;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Fondo del hero */
+  .hero-gradient {
+    background: linear-gradient(160deg, #3F3F44 0%, #1C1C1F 55%, #0D0D0F 100%);
+  }
+
+  /* Divisores diagonales — guiño a las diagonales de La Plata */
+  .diagonal-fill { display: block; width: 100%; height: 100%; }
+
+  /* Revelado suave al hacer scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* Entrada del hero al cargar la página */
+  .hero-in { opacity: 0; transform: translateY(14px); animation: hero-in .8s ease forwards; }
+  .hero-in.delay-1 { animation-delay: .12s; }
+  .hero-in.delay-2 { animation-delay: .24s; }
+  @keyframes hero-in { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-in { opacity: 1; transform: none; animation: none; }
+  }
+
+  /* Anillo de pulso del botón flotante de WhatsApp */
+  .wa-ring::before {
+    content: '';
+    position: absolute; inset: 0; border-radius: 9999px;
+    background: #25D366;
+    animation: wa-pulse 2.4s ease-out infinite;
+  }
+  @keyframes wa-pulse {
+    0% { transform: scale(1); opacity: .55; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wa-ring::before { animation: none; content: none; } }
+
+  /* Ocultar el triángulo nativo del acordeón de preguntas frecuentes */
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+</style>
+</head>
+
+<body class="bg-canvas text-luna-dark antialiased">
+
+<!-- ============================================================
+     HEADER / NAVEGACIÓN
+============================================================ -->
+<header id="site-header" class="sticky top-0 z-50">
+  <!-- Acento superior -->
+  <div class="h-[3px] bg-gold"></div>
+
+  <!-- Barra de contacto -->
+  <div class="hidden sm:block bg-luna-dark text-white/75 text-xs">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-5">
+        <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> Lun a Vie 9-13 / 16-20 · Sáb 9-13</span>
+        <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Calle 39 e/ 25 y 26, La Plata</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+5492215758116" class="flex items-center gap-1.5 hover:text-white transition-colors"><i data-lucide="phone" class="w-3.5 h-3.5"></i> 221 575-8116</a>
+        <a href="https://www.instagram.com/veterinarialunalaplata" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-white transition-colors"><i data-lucide="instagram" class="w-3.5 h-3.5"></i> @veterinarialunalaplata</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav principal -->
+  <div id="main-nav" class="bg-canvas/95 backdrop-blur border-b border-luna/10 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16 md:h-20">
+
+      <!-- Wordmark: reemplazar por logo real (SVG/PNG) si la veterinaria tiene uno -->
+      <a href="#inicio" class="leading-tight">
+        <span class="block font-display text-xl md:text-2xl font-semibold text-luna-dark tracking-tight">Veterinaria Luna</span>
+        <span class="hidden md:block text-[11px] uppercase tracking-[0.2em] text-luna-dark/45 font-semibold">La Plata · Desde 1980</span>
+      </a>
+
+      <!-- Nav desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-luna-dark/80" aria-label="Navegación principal">
+        <a href="#inicio" class="relative py-1 hover:text-luna transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 after:h-0.5 after:bg-luna after:transition-all hover:after:w-full">Inicio</a>
+        <a href="#servicios" class="relative py-1 hover:text-luna transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 after:h-0.5 after:bg-luna after:transition-all hover:after:w-full">Servicios</a>
+        <a href="#petshop" class="relative py-1 hover:text-luna transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 after:h-0.5 after:bg-luna after:transition-all hover:after:w-full">Pet Shop</a>
+        <a href="#nosotros" class="relative py-1 hover:text-luna transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 after:h-0.5 after:bg-luna after:transition-all hover:after:w-full">Sobre Nosotros</a>
+        <a href="#preguntas" class="relative py-1 hover:text-luna transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 after:h-0.5 after:bg-luna after:transition-all hover:after:w-full">Preguntas</a>
+        <a href="#contacto" class="relative py-1 hover:text-luna transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 after:h-0.5 after:bg-luna after:transition-all hover:after:w-full">Ubicación</a>
+      </nav>
+
+      <!-- CTA WhatsApp — reemplazar el número 5492215758116 por el real (código país + área sin 0 ni 15) -->
+      <a href="https://wa.me/5492215758116?text=Hola%20Veterinaria%20Luna%2C%20quiero%20pedir%20un%20turno"
+         target="_blank" rel="noopener"
+         class="hidden sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb659] text-white font-bold text-sm px-4 py-2.5 rounded-full transition-colors shadow-sm">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        WhatsApp
+      </a>
+
+      <!-- Botón menú mobile -->
+      <button id="menu-btn" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menú"
+              class="md:hidden grid place-items-center w-10 h-10 rounded-full text-luna-dark">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menú mobile -->
+    <nav id="menu-mobile" class="md:hidden flex flex-col gap-1 px-5 text-sm font-semibold text-luna-dark/85 overflow-hidden max-h-0 opacity-0 transition-all duration-300 ease-in-out" aria-label="Navegación mobile">
+      <a href="#inicio" class="block py-2.5 border-b border-luna/10">Inicio</a>
+      <a href="#servicios" class="block py-2.5 border-b border-luna/10">Servicios</a>
+      <a href="#petshop" class="block py-2.5 border-b border-luna/10">Pet Shop</a>
+      <a href="#nosotros" class="block py-2.5 border-b border-luna/10">Sobre Nosotros</a>
+      <a href="#preguntas" class="block py-2.5 border-b border-luna/10">Preguntas frecuentes</a>
+      <a href="#contacto" class="block py-2.5 border-b border-luna/10">Ubicación</a>
+      <a href="https://wa.me/5492215758116?text=Hola%20Veterinaria%20Luna%2C%20quiero%20pedir%20un%20turno"
+         target="_blank" rel="noopener"
+         class="my-3 inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold px-4 py-3 rounded-full">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir Turno por WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="inicio" class="relative hero-gradient text-white overflow-hidden">
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-28 md:pt-24 md:pb-40 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="hero-in flex flex-wrap items-center gap-2 mb-6">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky bg-white/10 px-3 py-1.5 rounded-full">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> La Plata, Buenos Aires
+        </span>
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold bg-white/10 px-3 py-1.5 rounded-full">
+          <i data-lucide="heart" class="w-3.5 h-3.5"></i> Desde 1980
+        </span>
+      </div>
+      <h1 class="hero-in delay-1 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] mb-6">
+        Cuidamos a los que más querés, con profesionalismo y amor.
+      </h1>
+      <p class="hero-in delay-1 text-lg text-white/80 max-w-md mb-9 leading-relaxed">
+        Atención médica integral, peluquería canina y felina, y el mejor pet shop de La Plata — todo en un mismo lugar. Más de cuatro décadas acompañando a las familias platenses.
+      </p>
+      <div class="hero-in delay-2 flex flex-wrap gap-4 mb-10">
+        <a href="https://wa.me/5492215758116?text=Hola%20Veterinaria%20Luna%2C%20quiero%20agendar%20una%20consulta"
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-luna-dark font-bold px-6 py-3.5 rounded-full transition-all shadow-lg shadow-gold/20 hover:shadow-xl hover:shadow-gold/30 hover:-translate-y-0.5">
+          <i data-lucide="calendar-check" class="w-5 h-5"></i> Agendar Consulta
+        </a>
+        <a href="#servicios"
+           class="inline-flex items-center gap-2 border border-white/30 hover:bg-white/10 hover:border-white/50 font-bold px-6 py-3.5 rounded-full transition-colors">
+          Ver Servicios <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Chips de confianza -->
+      <div class="hero-in delay-2 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/70 border-t border-white/10 pt-6">
+        <span class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-mint"></i> 45+ años en La Plata</span>
+        <span class="flex items-center gap-2"><i data-lucide="paw-print" class="w-4 h-4 text-mint"></i> Miles de mascotas atendidas</span>
+        <span class="flex items-center gap-2"><i data-lucide="badge-check" class="w-4 h-4 text-mint"></i> Equipo veterinario matriculado</span>
+      </div>
+    </div>
+
+    <!-- Foto: banco libre (Wikimedia Commons, CC BY-SA — dar crédito a Klejdi Shtrepi al publicar) o reemplazar por foto propia -->
+    <div class="hidden md:block hero-in delay-2">
+      <div class="rounded-3xl overflow-hidden shadow-2xl shadow-black/30 aspect-[4/5] border-4 border-white/10">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cuddling_time.jpg?width=700"
+             alt="Perro y gato acurrucados juntos" class="w-full h-full object-cover" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- Divisor diagonal: guiño a las diagonales de La Plata -->
+  <svg class="block w-full h-10 md:h-16 -mb-px" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,60 1440,0 1440,60" fill="#F7F8FA"></polygon>
+  </svg>
+</section>
+
+<!-- ============================================================
+     SERVICIOS
+============================================================ -->
+<section id="servicios" class="py-20 md:py-28 bg-canvas">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl mb-14 reveal">
+      <span class="text-sm font-bold uppercase tracking-widest text-mint">Nuestros servicios</span>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold mt-3 leading-tight">
+        Todo lo que tu mascota necesita, en un solo lugar
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <article class="reveal group bg-white rounded-3xl p-7 border border-luna/5 shadow-sm hover:shadow-xl hover:shadow-luna/5 hover:-translate-y-1 transition-all duration-300">
+        <div class="grid place-items-center w-12 h-12 rounded-2xl bg-sky-light text-luna mb-5 transition-transform duration-300 group-hover:scale-110">
+          <i data-lucide="stethoscope" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-2">Consultas y Clínica</h3>
+        <p class="text-luna-dark/70 leading-relaxed mb-4">Chequeos generales, diagnóstico y atención médica personalizada para cada etapa de vida.</p>
+        <ul class="space-y-1.5 text-sm text-luna-dark/60">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Controles de rutina y chequeos preventivos</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Diagnóstico clínico y de laboratorio</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Seguimiento de enfermedades crónicas</li>
+        </ul>
+      </article>
+
+      <article class="reveal group bg-white rounded-3xl p-7 border border-luna/5 shadow-sm hover:shadow-xl hover:shadow-luna/5 hover:-translate-y-1 transition-all duration-300">
+        <div class="grid place-items-center w-12 h-12 rounded-2xl bg-mint-light text-mint mb-5 transition-transform duration-300 group-hover:scale-110">
+          <i data-lucide="syringe" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-2">Vacunación y Desparasitación</h3>
+        <p class="text-luna-dark/70 leading-relaxed mb-4">Planes sanitarios al día para cachorros, gatitos y adultos, con seguimiento de cada dosis.</p>
+        <ul class="space-y-1.5 text-sm text-luna-dark/60">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Plan de vacunación desde el primer mes de vida</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Desparasitación interna y externa</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Cartilla sanitaria siempre al día</li>
+        </ul>
+      </article>
+
+      <article class="reveal group bg-white rounded-3xl p-7 border border-luna/5 shadow-sm hover:shadow-xl hover:shadow-luna/5 hover:-translate-y-1 transition-all duration-300">
+        <div class="grid place-items-center w-12 h-12 rounded-2xl bg-sky-light text-luna mb-5 transition-transform duration-300 group-hover:scale-110">
+          <i data-lucide="scissors" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-2">Cirugía e Internación</h3>
+        <p class="text-luna-dark/70 leading-relaxed mb-4">Quirófano equipado y profesionales capacitados, con acompañamiento en cada internación.</p>
+        <ul class="space-y-1.5 text-sm text-luna-dark/60">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Cirugías de rutina y mediana complejidad</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Internación con monitoreo</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Anestesia y recuperación controladas</li>
+        </ul>
+      </article>
+
+      <article class="reveal group bg-white rounded-3xl p-7 border border-luna/5 shadow-sm hover:shadow-xl hover:shadow-luna/5 hover:-translate-y-1 transition-all duration-300">
+        <div class="grid place-items-center w-12 h-12 rounded-2xl bg-mint-light text-mint mb-5 transition-transform duration-300 group-hover:scale-110">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-2">Peluquería y Estética</h3>
+        <p class="text-luna-dark/70 leading-relaxed mb-4">Baños, cortes de raza y cuidado del manto, con productos suaves y mucha paciencia.</p>
+        <ul class="space-y-1.5 text-sm text-luna-dark/60">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Baño y secado profesional</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Corte de raza y deslanado</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Corte de uñas e higiene de oídos</li>
+        </ul>
+      </article>
+
+      <article class="reveal group bg-white rounded-3xl p-7 border border-luna/5 shadow-sm hover:shadow-xl hover:shadow-luna/5 hover:-translate-y-1 transition-all duration-300">
+        <div class="grid place-items-center w-12 h-12 rounded-2xl bg-sky-light text-luna mb-5 transition-transform duration-300 group-hover:scale-110">
+          <i data-lucide="pill" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-2">Farmacia Veterinaria</h3>
+        <p class="text-luna-dark/70 leading-relaxed mb-4">Medicamentos, antiparasitarios y suplementos, con el asesoramiento de nuestro equipo.</p>
+        <ul class="space-y-1.5 text-sm text-luna-dark/60">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Medicamentos con y sin receta</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Antiparasitarios y vacunas</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Asesoramiento en cada compra</li>
+        </ul>
+      </article>
+
+      <!-- Tarjeta de cierre / CTA dentro de la grilla -->
+      <article class="reveal rounded-3xl p-7 bg-luna text-white flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+        <div>
+          <h3 class="font-display text-xl font-semibold mb-2">¿No sabés qué necesita tu mascota?</h3>
+          <p class="text-white/70 leading-relaxed">Escribinos y te orientamos sin compromiso.</p>
+        </div>
+        <a href="https://wa.me/5492215758116" target="_blank" rel="noopener"
+           class="mt-6 inline-flex items-center gap-2 text-gold font-bold group">
+          Consultanos <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CÓMO PEDIR TU TURNO
+============================================================ -->
+<section class="py-20 md:py-24 bg-luna text-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-14">
+      <span class="text-sm font-bold uppercase tracking-widest text-sky">Es simple</span>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold mt-3 leading-tight">
+        Cómo pedir tu turno
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-10 md:gap-8">
+      <div class="reveal relative">
+        <span class="font-display text-5xl font-semibold text-white/15">01</span>
+        <h3 class="font-display text-xl font-semibold mt-3 mb-2">Escribinos por WhatsApp</h3>
+        <p class="text-white/70 leading-relaxed">Contanos qué necesita tu mascota y en qué franja horaria te queda mejor.</p>
+      </div>
+      <div class="reveal relative">
+        <span class="font-display text-5xl font-semibold text-white/15">02</span>
+        <h3 class="font-display text-xl font-semibold mt-3 mb-2">Coordinamos día y horario</h3>
+        <p class="text-white/70 leading-relaxed">Te confirmamos el turno según la disponibilidad del profesional que corresponda.</p>
+      </div>
+      <div class="reveal relative">
+        <span class="font-display text-5xl font-semibold text-white/15">03</span>
+        <h3 class="font-display text-xl font-semibold mt-3 mb-2">Traé a tu mascota</h3>
+        <p class="text-white/70 leading-relaxed">Llegá unos minutos antes con la cartilla sanitaria, si ya tenés una.</p>
+      </div>
+    </div>
+    <a href="https://wa.me/5492215758116?text=Hola%20Veterinaria%20Luna%2C%20quiero%20pedir%20un%20turno"
+       target="_blank" rel="noopener"
+       class="reveal mt-12 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb659] text-white font-bold px-6 py-3.5 rounded-full transition-colors">
+      <i data-lucide="message-circle" class="w-5 h-5"></i> Empezar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     PET SHOP & NUTRICIÓN
+============================================================ -->
+<section id="petshop" class="py-20 md:py-28 bg-mint-light/60">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div class="max-w-xl">
+        <span class="text-sm font-bold uppercase tracking-widest text-mint">Pet Shop</span>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold mt-3 leading-tight">
+          Alimento y accesorios, con asesoramiento nutricional real
+        </h2>
+      </div>
+      <p class="text-luna-dark/70 max-w-sm leading-relaxed">
+        Trabajamos con marcas como Vitalcan y te ayudamos a elegir el plan justo para la edad, tamaño y salud de tu mascota.
+      </p>
+    </div>
+
+    <!-- Productos destacados: reemplazar fotos por fotos propias del local/productos cuando estén disponibles -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <div class="reveal group relative rounded-2xl overflow-hidden aspect-[3/4] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pile_of_Kibble_Dog_Food_(51049786351).jpg?width=500"
+             alt="Alimento balanceado" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-luna-dark/90 via-luna-dark/10 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <h3 class="font-semibold text-sm text-white">Alimento balanceado</h3>
+          <p class="text-xs text-white/75 mt-0.5">Perros y gatos, todas las edades</p>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden aspect-[3/4] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blue_dog_bone_toy.JPG?width=500"
+             alt="Juguete para perro" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-luna-dark/90 via-luna-dark/10 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <h3 class="font-semibold text-sm text-white">Juguetes y snacks</h3>
+          <p class="text-xs text-white/75 mt-0.5">Para premiar y entretener</p>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden aspect-[3/4] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Luxury_dog_collar.jpg?width=500"
+             alt="Collar y accesorios para perro" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-luna-dark/90 via-luna-dark/10 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <h3 class="font-semibold text-sm text-white">Ropa y accesorios</h3>
+          <p class="text-xs text-white/75 mt-0.5">Correas, collares y abrigo</p>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden aspect-[3/4] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Omega_3_capsules_in_white_bottle_(52715127894).jpg?width=500"
+             alt="Suplementos y vitaminas" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-luna-dark/90 via-luna-dark/10 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+          <h3 class="font-semibold text-sm text-white">Suplementos</h3>
+          <p class="text-xs text-white/75 mt-0.5">Recomendados por profesionales</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     POR QUÉ ELEGIRNOS
+============================================================ -->
+<section id="nosotros" class="py-20 md:py-28 bg-canvas">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-14 items-center">
+
+    <!-- Panel de marca: reemplazar por foto real del equipo o del local cuando esté disponible -->
+    <div class="reveal relative rounded-3xl aspect-[4/3] order-2 md:order-1 overflow-hidden bg-luna">
+      <i data-lucide="paw-print" class="absolute -right-8 -bottom-8 w-56 h-56 text-white/10"></i>
+      <div class="relative h-full flex flex-col justify-center px-9 py-10">
+        <span class="font-display text-6xl md:text-7xl font-semibold text-gold leading-none">45+</span>
+        <p class="mt-3 text-white/80 max-w-[16rem] leading-relaxed">años cuidando mascotas en La Plata, con la misma cercanía desde 1980.</p>
+      </div>
+    </div>
+
+    <div class="reveal order-1 md:order-2">
+      <span class="text-sm font-bold uppercase tracking-widest text-mint">Por qué elegirnos</span>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold mt-3 mb-5 leading-tight">
+        Cerca tuyo, con la seriedad de un centro médico
+      </h2>
+      <p class="text-luna-dark/70 leading-relaxed mb-4">
+        Desde 1980 acompañamos a las familias de La Plata en el cuidado de sus mascotas. Hoy, generación tras generación, seguimos con la misma filosofía: atención cercana, profesional y sin apuro.
+      </p>
+      <p class="text-luna-dark/70 leading-relaxed mb-9">
+        No sos un turno más en la agenda: conocemos a tu mascota, su historia clínica y sus particularidades, para que cada visita se sienta como ir a lo de alguien de confianza.
+      </p>
+
+      <ul class="space-y-6">
+        <li class="flex gap-4 group">
+          <span class="grid place-items-center shrink-0 w-11 h-11 rounded-full bg-sky-light text-luna transition-transform duration-300 group-hover:scale-110">
+            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="font-display font-semibold text-lg">Atención personalizada y cálida</h3>
+            <p class="text-luna-dark/70 leading-relaxed mt-1">Conocemos a cada paciente por su nombre, no por un número de ficha.</p>
+          </div>
+        </li>
+        <li class="flex gap-4 group">
+          <span class="grid place-items-center shrink-0 w-11 h-11 rounded-full bg-mint-light text-mint transition-transform duration-300 group-hover:scale-110">
+            <i data-lucide="badge-check" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="font-display font-semibold text-lg">Equipamiento y profesionales calificados</h3>
+            <p class="text-luna-dark/70 leading-relaxed mt-1">Instalaciones pensadas para La Plata, con un equipo en constante formación.</p>
+          </div>
+        </li>
+        <li class="flex gap-4 group">
+          <span class="grid place-items-center shrink-0 w-11 h-11 rounded-full bg-sky-light text-luna transition-transform duration-300 group-hover:scale-110">
+            <i data-lucide="leaf" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="font-display font-semibold text-lg">Pasión y respeto por los animales</h3>
+            <p class="text-luna-dark/70 leading-relaxed mt-1">Cada decisión médica se toma pensando primero en su bienestar.</p>
+          </div>
+        </li>
+        <li class="flex gap-4 group">
+          <span class="grid place-items-center shrink-0 w-11 h-11 rounded-full bg-mint-light text-mint transition-transform duration-300 group-hover:scale-110">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="font-display font-semibold text-lg">Acompañamiento post-consulta</h3>
+            <p class="text-luna-dark/70 leading-relaxed mt-1">Quedamos disponibles por WhatsApp para resolver dudas después de la visita.</p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="mt-8 pt-6 border-t border-luna/10 text-sm text-luna-dark/60 flex items-center gap-2">
+        <i data-lucide="instagram" class="w-4 h-4 text-mint"></i>
+        Más de 2.700 familias siguen nuestro día a día en
+        <a href="https://www.instagram.com/veterinarialunalaplata" target="_blank" rel="noopener" class="font-semibold text-luna hover:underline">@veterinarialunalaplata</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NUESTRO EQUIPO
+============================================================ -->
+<section class="py-20 md:py-28 bg-mint-light/40">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-4">
+      <span class="text-sm font-bold uppercase tracking-widest text-mint">Nuestro equipo</span>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold mt-3 leading-tight">
+        Profesionales matriculados, formación constante
+      </h2>
+    </div>
+    <p class="reveal text-luna-dark/70 leading-relaxed max-w-2xl mb-14">
+      Todo nuestro personal veterinario está matriculado ante el Colegio de Veterinarios de la Provincia de Buenos Aires y participa de capacitaciones continuas para mantenerse actualizado en cada área de la clínica.
+    </p>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="reveal bg-white rounded-2xl p-7 border border-luna/5 shadow-sm border-t-4 border-t-sky">
+        <div class="grid place-items-center w-12 h-12 rounded-xl bg-sky-light text-luna mb-5">
+          <i data-lucide="stethoscope" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Veterinario Clínico</h3>
+        <p class="text-sm text-luna-dark/60 leading-relaxed mb-4">Es quien recibe a tu mascota en cada consulta: evalúa su estado general, arma la historia clínica y decide si hace falta derivar a un estudio más específico o a otro profesional del equipo.</p>
+        <ul class="space-y-1.5 text-sm text-luna-dark/60">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Chequeos generales y de rutina</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Diagnóstico clínico y derivación a estudios</li>
+        </ul>
+      </div>
+      <div class="reveal bg-white rounded-2xl p-7 border border-luna/5 shadow-sm border-t-4 border-t-mint">
+        <div class="grid place-items-center w-12 h-12 rounded-xl bg-mint-light text-mint mb-5">
+          <i data-lucide="activity" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Cirujano Veterinario</h3>
+        <p class="text-sm text-luna-dark/60 leading-relaxed mb-4">Interviene en cirugías de rutina y de mediana complejidad, trabajando junto al equipo de internación para que la anestesia y la recuperación estén siempre monitoreadas de cerca.</p>
+        <ul class="space-y-1.5 text-sm text-luna-dark/60">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Procedimientos quirúrgicos programados</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Control de anestesia y recuperación</li>
+        </ul>
+      </div>
+      <div class="reveal bg-white rounded-2xl p-7 border border-luna/5 shadow-sm border-t-4 border-t-gold">
+        <div class="grid place-items-center w-12 h-12 rounded-xl bg-sky-light text-luna mb-5">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Estilista Canino y Felino</h3>
+        <p class="text-sm text-luna-dark/60 leading-relaxed mb-4">Se encarga de la peluquería y el cuidado estético: además del baño y el corte de raza, está atenta a cualquier señal en la piel o el manto que convenga comentarle al veterinario clínico.</p>
+        <ul class="space-y-1.5 text-sm text-luna-dark/60">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Baño, corte de raza y deslanado</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Cuidado de piel, uñas y oídos</li>
+        </ul>
+      </div>
+      <div class="reveal bg-white rounded-2xl p-7 border border-luna/5 shadow-sm border-t-4 border-t-sky">
+        <div class="grid place-items-center w-12 h-12 rounded-xl bg-mint-light text-mint mb-5">
+          <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display font-semibold text-xl mb-2">Auxiliar Veterinario</h3>
+        <p class="text-sm text-luna-dark/60 leading-relaxed mb-4">Acompaña a tu mascota durante la internación y asiste al equipo clínico y quirúrgico, siendo también el primer contacto que la recibe y la tranquiliza al llegar a la clínica.</p>
+        <ul class="space-y-1.5 text-sm text-luna-dark/60">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Cuidado durante la internación</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-mint shrink-0"></i>Asistencia en consultas y cirugías</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONSEJOS PARA EL CUIDADO DE TU MASCOTA
+============================================================ -->
+<section class="py-20 md:py-28 bg-luna text-white">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-14">
+      <span class="text-sm font-bold uppercase tracking-widest text-gold">Consejos</span>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold mt-3 leading-tight">
+        Para el cuidado de tu mascota
+      </h2>
+      <p class="text-white/60 leading-relaxed mt-4">Algunas guías generales que compartimos seguido en consulta. Ante cualquier duda puntual sobre tu mascota, lo mejor es siempre escribirnos.</p>
+    </div>
+
+    <div class="divide-y divide-white/10 border-y border-white/10">
+      <div class="reveal grid md:grid-cols-[auto_1fr] gap-3 md:gap-10 py-8">
+        <span class="font-display text-4xl md:text-5xl font-semibold text-white/20">01</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold mb-2 flex items-center gap-2"><i data-lucide="calendar-clock" class="w-5 h-5 text-gold"></i> ¿Cada cuánto hay que desparasitar?</h3>
+          <p class="text-white/70 leading-relaxed">En general, cada 3 meses en perros y gatos adultos, y con mayor frecuencia durante los primeros meses de vida. La desparasitación interna y externa van de la mano: no alcanza con una sola. Tu veterinario te arma el esquema exacto según la edad, el peso y el estilo de vida de tu mascota — no es lo mismo un gato que sale al patio que uno que vive puertas adentro.</p>
+        </div>
+      </div>
+
+      <div class="reveal grid md:grid-cols-[auto_1fr] gap-3 md:gap-10 py-8">
+        <span class="font-display text-4xl md:text-5xl font-semibold text-white/20">02</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold mb-2 flex items-center gap-2"><i data-lucide="alert-circle" class="w-5 h-5 text-gold"></i> Señales para no esperar al turno programado</h3>
+          <p class="text-white/70 leading-relaxed">Falta de apetito por más de 24 horas, vómitos o diarrea reiterados, decaimiento marcado, dificultad para respirar o para orinar: cualquiera de estas señales amerita una consulta lo antes posible, sin esperar el próximo control de rutina. Ante la duda, siempre es mejor llamar y preguntar.</p>
+        </div>
+      </div>
+
+      <div class="reveal grid md:grid-cols-[auto_1fr] gap-3 md:gap-10 py-8">
+        <span class="font-display text-4xl md:text-5xl font-semibold text-white/20">03</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold mb-2 flex items-center gap-2"><i data-lucide="baby" class="w-5 h-5 text-gold"></i> La primera visita del cachorro o gatito</h3>
+          <p class="text-white/70 leading-relaxed">Se recomienda entre las 6 y 8 semanas de vida, para iniciar el plan de vacunación y hacer el primer chequeo general. Es también un buen momento para resolver dudas sobre alimentación, desparasitación y castración, y para que tu mascota empiece a asociar la visita al veterinario con algo tranquilo.</p>
+        </div>
+      </div>
+
+      <div class="reveal grid md:grid-cols-[auto_1fr] gap-3 md:gap-10 py-8">
+        <span class="font-display text-4xl md:text-5xl font-semibold text-white/20">04</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold mb-2 flex items-center gap-2"><i data-lucide="utensils" class="w-5 h-5 text-gold"></i> Elegir el alimento correcto</h3>
+          <p class="text-white/70 leading-relaxed">La cantidad y el tipo de alimento balanceado dependen de la edad, el tamaño, el nivel de actividad y si tu mascota está esterilizada. Un cambio de alimento siempre conviene hacerlo de forma gradual, mezclándolo con el anterior durante unos días para evitar problemas digestivos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PREGUNTAS FRECUENTES
+============================================================ -->
+<section id="preguntas" class="py-20 md:py-28 bg-canvas">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-14">
+      <span class="text-sm font-bold uppercase tracking-widest text-mint">Preguntas frecuentes</span>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold mt-3 leading-tight">
+        Lo que más nos preguntan
+      </h2>
+    </div>
+
+    <div class="reveal divide-y divide-luna/10 border-y border-luna/10">
+      <details class="group py-5" open>
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-lg text-luna-dark">
+          ¿Necesito pedir turno para vacunar o desparasitar?
+          <i data-lucide="chevron-down" class="w-5 h-5 text-luna shrink-0 transition-transform group-open:rotate-180"></i>
+        </summary>
+        <p class="text-luna-dark/70 leading-relaxed mt-3">Sí. Coordinamos por WhatsApp para asegurarte un horario sin espera y que el profesional que corresponda tenga la agenda organizada. Así evitamos que tengas que esperar en el local y podemos dedicarle el tiempo necesario a cada consulta.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-lg text-luna-dark">
+          ¿Atienden urgencias?
+          <i data-lucide="chevron-down" class="w-5 h-5 text-luna shrink-0 transition-transform group-open:rotate-180"></i>
+        </summary>
+        <p class="text-luna-dark/70 leading-relaxed mt-3">Ante una urgencia, llamanos al 221 575-8116 y te orientamos sobre los pasos a seguir según el caso. Fuera de nuestro horario habitual, esa misma línea te va a indicar cómo proceder.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-lg text-luna-dark">
+          ¿Qué tengo que llevar a la primera consulta?
+          <i data-lucide="chevron-down" class="w-5 h-5 text-luna shrink-0 transition-transform group-open:rotate-180"></i>
+        </summary>
+        <p class="text-luna-dark/70 leading-relaxed mt-3">Si tenés cartilla sanitaria o estudios previos, traelos — nos ayuda a tener el historial completo. Si es la primera vez que la lleva al veterinario, no hace falta nada más que tu mascota; nosotros abrimos su ficha en ese momento.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-lg text-luna-dark">
+          ¿Atienden otras especies además de perros y gatos?
+          <i data-lucide="chevron-down" class="w-5 h-5 text-luna shrink-0 transition-transform group-open:rotate-180"></i>
+        </summary>
+        <p class="text-luna-dark/70 leading-relaxed mt-3">Nuestro enfoque principal es la atención de perros y gatos. Consultanos tu caso puntual por WhatsApp y te decimos si podemos ayudarte o, en su defecto, orientarte hacia dónde derivarte.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-lg text-luna-dark">
+          ¿Puedo comprar en el pet shop sin ser paciente de la veterinaria?
+          <i data-lucide="chevron-down" class="w-5 h-5 text-luna shrink-0 transition-transform group-open:rotate-180"></i>
+        </summary>
+        <p class="text-luna-dark/70 leading-relaxed mt-3">Sí, el pet shop está abierto para toda la comunidad, seas o no paciente habitual de la veterinaria. Te asesoramos igual sobre el alimento o producto que estés buscando.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-lg text-luna-dark">
+          ¿Puedo cambiar o cancelar un turno ya pedido?
+          <i data-lucide="chevron-down" class="w-5 h-5 text-luna shrink-0 transition-transform group-open:rotate-180"></i>
+        </summary>
+        <p class="text-luna-dark/70 leading-relaxed mt-3">Sí, escribinos por WhatsApp con la mayor anticipación posible y coordinamos un nuevo horario. Así podemos ofrecerle ese lugar a otra familia que lo esté necesitando.</p>
+      </details>
+
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-lg text-luna-dark">
+          ¿Cómo sigue el control después de una cirugía?
+          <i data-lucide="chevron-down" class="w-5 h-5 text-luna shrink-0 transition-transform group-open:rotate-180"></i>
+        </summary>
+        <p class="text-luna-dark/70 leading-relaxed mt-3">Coordinamos los controles post-operatorios que hagan falta según el procedimiento, y quedamos disponibles por WhatsApp ante cualquier duda durante la recuperación en casa.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     UBICACIÓN, HORARIOS Y CONTACTO
+============================================================ -->
+<section id="contacto" class="relative bg-luna text-white overflow-hidden">
+  <svg class="block w-full h-10 md:h-16 -mb-px rotate-180" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,60 1440,0 1440,60" fill="#F7F8FA"></polygon>
+  </svg>
+
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24 grid lg:grid-cols-2 gap-12">
+
+    <div class="reveal">
+      <span class="text-sm font-bold uppercase tracking-widest text-sky">Visitanos</span>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold mt-3 mb-8 leading-tight">
+        Te esperamos en La Plata
+      </h2>
+
+      <div class="space-y-6 text-white/85 mb-9">
+        <div class="flex gap-4">
+          <i data-lucide="map-pin" class="w-5 h-5 shrink-0 mt-0.5 text-gold"></i>
+          <!-- Dirección real (verificar antes de publicar) -->
+          <p>Calle 39, entre 25 y 26<br>La Plata, Buenos Aires</p>
+        </div>
+
+        <div class="flex gap-4">
+          <i data-lucide="phone" class="w-5 h-5 shrink-0 mt-0.5 text-gold"></i>
+          <!-- Teléfono real (WhatsApp) -->
+          <p>221 575-8116</p>
+        </div>
+
+        <div class="flex gap-4">
+          <i data-lucide="instagram" class="w-5 h-5 shrink-0 mt-0.5 text-gold"></i>
+          <a href="https://www.instagram.com/veterinarialunalaplata" target="_blank" rel="noopener" class="hover:text-gold transition-colors">
+            @veterinarialunalaplata
+          </a>
+        </div>
+      </div>
+
+      <!-- Horarios: desplegable, PERSONALIZAR con los horarios reales de atención -->
+      <details class="reveal group bg-white/5 border border-white/10 rounded-2xl overflow-hidden mb-9">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-4 font-semibold">
+          <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-gold"></i> Horarios de atención</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-white/60 shrink-0 transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="px-6 pb-6">
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+            <div class="day-card relative rounded-xl border border-white/10 p-2.5 text-center transition-colors" data-day="1">
+              <span class="today-badge hidden absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] font-bold uppercase tracking-widest bg-gold text-luna-dark px-1.5 py-0.5 rounded-full">Hoy</span>
+              <span class="day-label block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1.5">Lun</span>
+              <span class="block text-xs font-semibold text-white/85">9-13<br>16-20</span>
+            </div>
+            <div class="day-card relative rounded-xl border border-white/10 p-2.5 text-center transition-colors" data-day="2">
+              <span class="today-badge hidden absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] font-bold uppercase tracking-widest bg-gold text-luna-dark px-1.5 py-0.5 rounded-full">Hoy</span>
+              <span class="day-label block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1.5">Mar</span>
+              <span class="block text-xs font-semibold text-white/85">9-13<br>16-20</span>
+            </div>
+            <div class="day-card relative rounded-xl border border-white/10 p-2.5 text-center transition-colors" data-day="3">
+              <span class="today-badge hidden absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] font-bold uppercase tracking-widest bg-gold text-luna-dark px-1.5 py-0.5 rounded-full">Hoy</span>
+              <span class="day-label block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1.5">Mié</span>
+              <span class="block text-xs font-semibold text-white/85">9-13<br>16-20</span>
+            </div>
+            <div class="day-card relative rounded-xl border border-white/10 p-2.5 text-center transition-colors" data-day="4">
+              <span class="today-badge hidden absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] font-bold uppercase tracking-widest bg-gold text-luna-dark px-1.5 py-0.5 rounded-full">Hoy</span>
+              <span class="day-label block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1.5">Jue</span>
+              <span class="block text-xs font-semibold text-white/85">9-13<br>16-20</span>
+            </div>
+            <div class="day-card relative rounded-xl border border-white/10 p-2.5 text-center transition-colors" data-day="5">
+              <span class="today-badge hidden absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] font-bold uppercase tracking-widest bg-gold text-luna-dark px-1.5 py-0.5 rounded-full">Hoy</span>
+              <span class="day-label block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1.5">Vie</span>
+              <span class="block text-xs font-semibold text-white/85">9-13<br>16-20</span>
+            </div>
+            <div class="day-card relative rounded-xl border border-white/10 p-2.5 text-center transition-colors" data-day="6">
+              <span class="today-badge hidden absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] font-bold uppercase tracking-widest bg-gold text-luna-dark px-1.5 py-0.5 rounded-full">Hoy</span>
+              <span class="day-label block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1.5">Sáb</span>
+              <span class="block text-xs font-semibold text-white/85">9-13</span>
+            </div>
+            <div class="day-card relative rounded-xl border border-white/10 p-2.5 text-center transition-colors" data-day="0">
+              <span class="today-badge hidden absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] font-bold uppercase tracking-widest bg-gold text-luna-dark px-1.5 py-0.5 rounded-full">Hoy</span>
+              <span class="day-label block text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1.5">Dom</span>
+              <span class="block text-xs font-semibold text-white/40">Cerrado</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/50 mt-4 flex items-start gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+            Fuera de este horario, ante una urgencia llamanos al 221 575-8116.
+          </p>
+        </div>
+      </details>
+
+      <a href="https://wa.me/5492215758116?text=Hola%20Veterinaria%20Luna%2C%20quiero%20hacer%20una%20consulta"
+         target="_blank" rel="noopener"
+         class="mt-9 inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-luna-dark font-bold px-6 py-3.5 rounded-full transition-colors">
+        <i data-lucide="message-circle" class="w-5 h-5"></i> Escribinos por WhatsApp
+      </a>
+    </div>
+
+    <!-- Mapa: reemplazar el src por el iframe de "Compartir > Insertar mapa" de Google Maps con la ubicación real -->
+    <div class="reveal rounded-3xl overflow-hidden border border-white/10 min-h-[320px]">
+      <iframe
+        title="Ubicación de Veterinaria Luna en La Plata"
+        src="https://www.google.com/maps?q=Calle+39+entre+25+y+26,+La+Plata,+Buenos+Aires,+Argentina&output=embed"
+        width="100%" height="100%" style="min-height:320px; border:0;"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="bg-luna-dark text-white/70">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+    <div>
+      <div class="font-display text-lg font-semibold text-white">
+        Veterinaria Luna
+      </div>
+      <p class="text-sm mt-3 max-w-xs leading-relaxed">Atención veterinaria integral, peluquería y pet shop en La Plata desde 1980.</p>
+      <div class="flex gap-3 mt-5">
+        <a href="https://www.instagram.com/veterinarialunalaplata" target="_blank" rel="noopener"
+           aria-label="Instagram de Veterinaria Luna"
+           class="grid place-items-center w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-luna-dark transition-colors">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+        </a>
+        <a href="https://wa.me/5492215758116" target="_blank" rel="noopener"
+           aria-label="WhatsApp de Veterinaria Luna"
+           class="grid place-items-center w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-luna-dark transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold text-sm uppercase tracking-widest mb-4">Servicios</h3>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="#servicios" class="hover:text-white transition-colors">Consultas y Clínica</a></li>
+        <li><a href="#servicios" class="hover:text-white transition-colors">Vacunación y Desparasitación</a></li>
+        <li><a href="#servicios" class="hover:text-white transition-colors">Cirugía e Internación</a></li>
+        <li><a href="#servicios" class="hover:text-white transition-colors">Peluquería y Estética</a></li>
+        <li><a href="#servicios" class="hover:text-white transition-colors">Farmacia Veterinaria</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold text-sm uppercase tracking-widest mb-4">Enlaces</h3>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+        <li><a href="#petshop" class="hover:text-white transition-colors">Pet Shop</a></li>
+        <li><a href="#nosotros" class="hover:text-white transition-colors">Sobre Nosotros</a></li>
+        <li><a href="#preguntas" class="hover:text-white transition-colors">Preguntas frecuentes</a></li>
+        <li><a href="#contacto" class="hover:text-white transition-colors">Ubicación</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold text-sm uppercase tracking-widest mb-4">Contacto</h3>
+      <ul class="space-y-2.5 text-sm">
+        <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-0.5 shrink-0"></i> Calle 39 e/ 25 y 26, La Plata</li>
+        <li class="flex items-start gap-2"><i data-lucide="phone" class="w-4 h-4 mt-0.5 shrink-0"></i> 221 575-8116</li>
+        <li class="flex items-start gap-2"><i data-lucide="clock" class="w-4 h-4 mt-0.5 shrink-0"></i> Lun a Vie 9-13 / 16-20 · Sáb 9-13</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">
+    © <span id="year"></span> Veterinaria Luna. Todos los derechos reservados.
+  </div>
+</footer>
+
+<!-- ============================================================
+     BOTÓN FLOTANTE DE WHATSAPP
+============================================================ -->
+<a href="https://wa.me/5492215758116?text=Hola%20Veterinaria%20Luna%2C%20quiero%20hacer%20una%20consulta"
+   target="_blank" rel="noopener" aria-label="Chatear por WhatsApp"
+   class="wa-ring fixed bottom-5 right-5 z-50 grid place-items-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 hover:scale-105 transition-transform">
+  <i data-lucide="message-circle" class="relative w-7 h-7"></i>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Resaltar el día de hoy en la grilla de horarios
+  const todayIndex = new Date().getDay();
+  const todayCard = document.querySelector(`.day-card[data-day="${todayIndex}"]`);
+  if (todayCard) {
+    todayCard.classList.add('border-gold', 'bg-gold/10');
+    const label = todayCard.querySelector('.day-label');
+    if (label) { label.classList.remove('text-white/40'); label.classList.add('text-gold'); }
+    todayCard.querySelector('.today-badge').classList.remove('hidden');
+  }
+
+  // Sombra en el header al hacer scroll
+  const mainNav = document.getElementById('main-nav');
+  const onScroll = () => mainNav.classList.toggle('shadow-md', window.scrollY > 12);
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const menuBtn = document.getElementById('menu-btn');
+  const menuMobile = document.getElementById('menu-mobile');
+  const setMenu = (open) => {
+    menuMobile.classList.toggle('max-h-0', !open);
+    menuMobile.classList.toggle('opacity-0', !open);
+    menuMobile.classList.toggle('max-h-[26rem]', open);
+    menuMobile.classList.toggle('opacity-100', open);
+    menuMobile.classList.toggle('pb-4', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.innerHTML = open ? '<i data-lucide="x" class="w-6 h-6"></i>' : '<i data-lucide="menu" class="w-6 h-6"></i>';
+    if (window.lucide) lucide.createIcons();
+  };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  menuMobile.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+
+  // Revelado de secciones al hacer scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in-view'));
+  }
+
+  window.addEventListener('load', () => { if (window.lucide) lucide.createIcons(); });
+</script>
+
+</body>
+</html>
